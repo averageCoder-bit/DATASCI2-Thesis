@@ -1,107 +1,107 @@
 # LGMMA-X
 
-**Anomaly Detection and Density-Based Scoring of Historical XAU/USD Intraday Data Using an LSTM Autoencoder and Gaussian Mixture Model**
+**Anomaly Detection and Probabilistic Interpretation of High-Frequency XAU/USD Using an LSTM Autoencoder and Gaussian Mixture Model**
 
-LGMMA-X is a collaborative undergraduate computer-science research project investigating unusual patterns in historical **five-minute XAU/USD** candlesticks. A sequence-to-sequence LSTM autoencoder learns reconstruction behavior; a Gaussian mixture model (GMM) estimates the density of reconstruction errors. Performance is assessed against explicitly defined, retrospective **price-based proxy labels**, not independently verified market events.
+LGMMA-X is an undergraduate computer-science research project evaluating whether LSTM-autoencoder reconstruction errors and Gaussian-mixture density scoring identify unusual patterns in **historical, five-minute XAU/USD candlestick data**. The study compares a **1D LSTM-AE + GMM** against a raw-reconstruction-error LSTM-AE and five conventional baseline configurations. A **7D feature-error GMM** is assessed separately as an exploratory ablation.
 
-> **Research-only.** This repository does not provide trading signals, predict future prices, or establish the causes of historical market movements.
+> **Research use only.** Scores are evaluated against **feature-derived proxy labels**, not independently adjudicated market anomalies. These results are not trading signals, trading recommendations, or evidence that an anomalous pattern has a particular economic cause.
 
-## Method
+## Final experimental protocol (revised Phase 6/7)
 
-```text
-5-minute OHLC candles
-  → timestamp validation and gap-aware segmentation
-  → seven engineered features (log return, candle range/body/wicks,
-      12-return rolling volatility, 12-return rolling mean)
-  → RobustScaler fitted on training data only
-  → overlapping, gap-safe 60 × 7 sequences
-  → preserved LSTM autoencoder checkpoint
-  → sequence-level mean absolute reconstruction error (MAE)
-  → train-fitted GMM, K selected by BIC from {2,3,4,5}
-  → anomaly score: −ln p(MAE | GMM)
-  → validation-selected balanced-accuracy threshold
-  → held-out evaluation against sequence-level proxy labels
-```
+1. **Input and feature construction:** Validate chronological five-minute OHLC data, identify gaps and prevent sequences from crossing gaps. Derive seven inputs: log return, candle range percentage, body percentage, upper-wick percentage, lower-wick percentage, 12-return rolling volatility, and 12-return rolling mean return. Raw prices are retained for engineering and proxy labeling; the model uses the seven engineered features.
+2. **Walk-forward evaluation:** Use **five expanding chronological folds** with disjoint train/validation/test portions within each fold. Fit the `RobustScaler` using training data **only**, separately for each fold. Each sequence contains **60 candles × 7 features**.
+3. **Proxy-label contract:** `last_causal3` labels a 60-candle sequence using **only its final candle**, based on extreme return, range expansion, or volatility burst criteria. The other 59 candles supply model context but do not independently turn the sequence label positive. This is a feature-derived proxy, not external ground truth.
+4. **Neural experiments:** Train the LSTM autoencoder independently with seeds **42, 123, 456, 789, 2026** for each fold (**25 checkpoints**). Compare (a) raw sequence-level mean absolute reconstruction error (MAE) and (b) a training-fitted **1D GMM** on that MAE, with the component count selected by training-data BIC over **K = 1–10**.
+5. **Baselines:** Compare Z-score, One-Class SVM, Isolation Forest, a training-median reconstruction baseline, and ARIMA–GARCH under the common fold and validation protocol.
+6. **Threshold and metrics:** Select the classification threshold **from validation data only** by maximum balanced accuracy (BA), freeze it, then evaluate on test data. Primary endpoints are **test ROC-AUC** (continuous-score ranking) and **test BA** (frozen-threshold classification). Precision, recall, F1, and average precision are secondary.
+7. **Aggregation:** Average the five neural seeds within each fold, then report the **equal-weight mean across five folds**. The 25 neural runs do not represent 25 independent financial periods. Conventional baselines are evaluated per fold.
 
-Raw OHLC values are retained for feature construction and retrospective proxy labeling but are **not fed directly into the LSTM-AE**. Proxy criteria use training-only reference statistics: (1) extreme absolute log return, (2) relative high–low range expansion, (3) 12-return volatility burst, and (4) a two-candle price shock followed by an opposite-direction, four-candle endpoint retracement of at least 50%. A sequence receives a positive proxy label when any constituent candle is flagged. Flash-style labels use future closes for **retrospective annotation**, not real-time detection.
+The original single-split Exp04 evaluation used a materially different `original_any60` proxy and is retained **only as historical evidence**. Its F1 and precision values are **not** final revised results and are not directly comparable to the figures below.
 
-## Verified frozen-inference result — November 23, 2026
+## Final seven-configuration comparison
 
-The isolated **Phase 5F.2 Airflow DAG** re-executed frozen-checkpoint reconstruction, GMM calibration, and held-out evaluation using a pinned environment. A subsequent source-parity check confirmed the consolidated `src/modeling/verified/` calculation path against the frozen reference.
+Five-fold macro-average held-out results, reconstructed from the frozen Phase 6I/Phase 6J reporting records:
 
-| Verification | Result |
-| --- | ---: |
-| Train / validation / test sequences | 101,620 / 21,702 / 21,749 |
-| Recomputed MAEs matching exactly | 145,071 of 145,071 |
-| Selected mixture components | **5** |
-| Validation-derived threshold | **−0.272927805749313** (numerical rounding) |
-| Precision / recall / F1 | **96.59% / 79.17% / 87.02%** |
-| Balanced accuracy | **83.24%** |
-| ROC-AUC / average precision | **91.48% / 98.09%** |
-| Confusion matrix (TP, TN, FP, FN) | 14,116 / 3,422 / 498 / 3,713 |
-| Airflow verification gate | `PASS_INFERENCE_ONLY` |
-| Source-parity computation | `PASS_FULL_SOURCE_PARITY` |
+| Model configuration | ROC-AUC | Balanced accuracy |
+|:--|--:|--:|
+| One-Class SVM | **85.0720%** | **75.8461%** |
+| Z-score | 85.0268% | 75.2621% |
+| LSTM-AE (raw MAE) | 83.5448% | 71.6763% |
+| LSTM-AE + 1D GMM | 83.3267% | 72.9157% |
+| Isolation Forest | 83.1468% | 71.3900% |
+| Training-median baseline | 82.4788% | 70.7721% |
+| ARIMA–GARCH | 73.8354% | 65.1084% |
 
-The source-parity computation printed a passing result, but its attempt to **save the JSON report from inside Docker failed because the target was read-only**. A locally saved report was reconstructed from that terminal output; it is not a separately authenticated machine-written output. The original Airflow verification reports provide independent, machine-written evidence for the frozen replay.
+**Exploratory 7D GMM ablation:** ROC-AUC **82.5022%**, BA **72.9033%**. This uses the seven per-feature reconstruction errors, with training-fitted scaling and GMM selection; it is **not an eighth independent model family** on the main leaderboard. The scalar 1D GMM achieves slightly higher aggregate BA than raw MAE but slightly lower ROC-AUC. The 7D alternative does not improve either primary metric relative to the scalar GMM. The 7D experiment was conducted after inspecting the 1D results and is reported as exploratory, not confirmatory.
 
-**Scope and limitations:** This verifies inference using a **preserved trained checkpoint**, not reproduction of original training from initialization. The original training provenance, cross-environment replication, and dependence-aware confirmatory statistical inference remain unresolved.
+**Interpretive limits:** Baselines such as One-Class SVM and Z-score outperformed the hybrid on both primary mean metrics. Since the proxy criteria are constructed from engineered price features, the measured ranking is agreement with an internally defined proxy rather than independent market-event detection. Chronological folds, overlapping windows, and multiple neural seeds do not establish IID samples; no general statistical-superiority claim is warranted from these summary numbers alone.
 
-### Archived manuscript track is different
-
-A prior manuscript result reports **threshold 0.7242016196**, **F1 88.22%**, and **balanced accuracy 85.58%**. These are **not** the result of the verified November 23 inference pipeline. The discrepancy must remain explicit and must not be resolved by replacing numbers without establishing provenance.
-
-## Baselines and notebooks
-
-The project compares ARIMA–GARCH, Z-score, Isolation Forest, One-Class SVM, LSTM-AE fixed-threshold, and LSTM-AE raw-error-ranking configurations. The two LSTM-AE baselines reuse the same trained autoencoder and isolate the contribution of the GMM scoring step. High anomaly-ranking metrics do not automatically imply better classification, or real-event identification.
-
-The canonical notebooks are:
-
-- `src/notebooks/01_comparative_model_analysis.ipynb` — comparative metrics and proxy-condition analysis.
-- `src/notebooks/02_statistical_comparison.ipynb` — exploratory paired comparisons across 10 chronological blocks.
-
-Notebook 02's November 23 status is `EXPLORATORY_NOT_CONFIRMATORY` with **32 comparisons and 18 Holm-adjusted rejections**. The blocks are derived from overlapping sequences in one historical dataset, so results do **not** establish temporal independence or confirmatory general superiority. Fixed-MAE threshold provenance remains provisional.
-
-## Source layout
+## Repository layout
 
 ```text
 src/
-├── README.md
-├── pipeline/                    # Historical data ingestion and preprocessing
-├── modeling/
-│   ├── architecture/            # Byte-identical, checkpoint-compatible architecture
-│   ├── verified/                # Import-safe reconstruction, GMM, calibration, evaluation
-│   ├── evaluation/              # Proxy-label criteria and historical evaluation
-│   └── ...                      # Historical training/sequence entrypoints
-├── baseline/                    # Six comparative approaches
-├── notebooks/                   # Canonical Phase 5G analyses
-├── airflow/
-│   └── phase5f2/
-│       ├── Dockerfile
-│       ├── compose.yaml
-│       └── verified_dags/
-└── utils/
+  pipeline/                    historical ingestion, feature engineering
+  modeling/                    LSTM architecture, scaling, sequence and scoring code
+  baseline/                    classical and statistical baselines
+  experiments/phase6/          revised experiment implementations
+  airflow/                     historical orchestration and DAGs
+  notebooks/                   earlier analysis notebooks
+scripts/                       compatibility and verification utilities
+tests/                         model, experiment and reporting tests
+notebooks/
+  LGMMA_X_Phase7_Final_Review.ipynb
+docs/
+  REPRODUCIBILITY.md
+  experiments/phase6/          method-specific source notes
+  experiments/phase7/          evidence-collector and reporter documentation
+figures/ or phase7_figures/     locally generated figures (where available)
+reproduction/                  local frozen experimental artifacts (Git-ignored)
 ```
 
-The Phase 5F.2 DAG calls `lgmma_verified_runner.py` in the repository root, which in turn requires `audit_lgmma_phase5d.py` and a consistent local set of frozen artifacts. Legacy training and evaluation entrypoints are retained for **historical provenance**, not advertised as the verified reproduction path.
+Some legacy root-level experiment runners remain at their **original paths** to preserve compatibility with imports, tested invocations, and archived source hashes. Their locations are intentional, not an indication that the revised work is unfinished.
 
-## Run locally
+## Reproduce the frozen report-level comparison
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python -m unittest discover -s tests -p "test_proxy_contracts.py" -v
-python -m unittest discover -s tests -p "test_verified_source.py" -v
+For a **local copy that already contains matching Phase 6I and Phase 6J artifacts**, run from the repository root in a prepared Python environment:
+
+```bash
+python -m pytest -q \
+  tests/test_phase6j_vector_gmm.py \
+  tests/test_final_baseline_report.py \
+  tests/test_phase7_collect_evidence.py
+
+python final_baseline_report.py --root . --preflight \
+  --out reproduction/phase7/final_baseline_metrics_01
+
+python phase7_collect_evidence.py --repo-root . --preflight
 ```
 
-The unit tests validate functional contracts; they are **not** a substitute for frozen-artifact parity. To inspect the isolated Airflow configuration:
+To generate a **new, non-overwriting** report folder, choose a destination that does not already exist:
 
-```powershell
-docker compose -f .\src\airflow\phase5f2\compose.yaml config --quiet
+```bash
+python final_baseline_report.py --root . \
+  --out reproduction/phase7/final_baseline_metrics_new_01
 ```
 
-A fresh clone **cannot execute the frozen inference replay from code alone**: it needs the matching checkpoint, sequence arrays, scaler, GMM artifacts, proxy labels, manifests, and their hashes. These large or potentially restricted files are deliberately excluded from Git. Do not disable integrity checks or mix outputs from different experiment versions. See [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md).
+The reporting inputs are:
 
-## Credits and research use
+- `reproduction/phase6/phase6i_ba_threshold_f1_validation_01/`
+- `reproduction/phase6/phase6j_7d_25runs_01/`
 
-This is collaborative thesis work. Credit the research team and manuscript when reusing the implementation. No investment or trading suitability is established by the reported proxy-label performance.
+The canonical generated report is under `reproduction/phase7/final_baseline_metrics_01/` and contains seven-model summaries, 35 fold-level records, fold prevalence, the five-fold 1D-vs-7D ablation, figures, and source hashes. Detailed reporter instructions are in [`docs/experiments/phase7/README_FINAL_BASELINE_REPORT.md`](docs/experiments/phase7/README_FINAL_BASELINE_REPORT.md). Phase-specific methods are documented under [`docs/experiments/phase6/`](docs/experiments/phase6/).
+
+**Verification scope:** The December 9, 2026 local release gate regenerated reports from **frozen experiment records**, matched six published outputs and source hashes, verified presence of 25 checkpoint files, passed 28 focused tests, and passed 211 evidence-collector preflight checks. It did **not** independently retrain the 25 networks or recompute every raw sequence prediction. The 211 checks validate the collector's **currently configured** evidence set; the final public artifact package must additionally include Phase 6J and the final Phase 7 outputs.
+
+## Reproducibility artifacts and availability
+
+A source-only clone is **insufficient** for full numerical reproduction. The frozen dataset-derived arrays, trained fold/seed checkpoints, scalers, fitted scorers, per-sequence scores, proxy labels/timestamps, and hash manifests are not included in ordinary Git history. Their public release/alternative access method **has not yet been established**; do not interpret the availability of this repository as proof that all experimental artifacts are downloadable.
+
+Before announcing an externally reproducible release, publish a versioned, access-controlled-as-needed artifact bundle (subject to source-data licensing and privacy requirements) with a manifest and clear replay procedure. The README and [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) should then link to its exact release identifier. Do not mix Exp04 data and revised walk-forward artifacts.
+
+## Historical versus revised results
+
+The original Exp04 inference replay produced approximately **96.59% precision**, **87.02% F1**, **83.24% BA**, and **91.48% ROC-AUC** against an `original_any60` proxy in a single split. This is retained for historical audit only. The revised five-fold `last_causal3` results above are the current study findings; changes in labeling, prevalence, sampling, and evaluation protocol prohibit a simple like-for-like performance comparison.
+
+## Attribution
+
+Undergraduate collaborative research project. Refer to the accompanying thesis and source documentation for research credits and method details. No investment, trading, or production anomaly-detection suitability is established by this evaluation.
