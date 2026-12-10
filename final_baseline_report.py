@@ -123,7 +123,9 @@ def load_phase6i(folder: Path):
         for field in ('n','positives'):
             require(per.groupby('fold')[f'{split}_{field}'].nunique().eq(1).all(),
                     f'{split} {field} differs across models within a fold')
-    duplicates = per.assign(seed_key=per['seed'].fillna('classical')).duplicated(['fold','model','seed_key'])
+    duplicates = per.assign(
+        seed_key=per['seed'].astype(object).fillna('classical')
+    ).duplicated(['fold', 'model', 'seed_key'])
     require(not duplicates.any(), 'Duplicate Phase 6I fold/model/seed')
     for fold in FOLDS:
         for m in MODELS:
