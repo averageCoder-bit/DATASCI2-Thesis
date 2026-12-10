@@ -1,0 +1,53 @@
+# Ensure consistent normalization across Windows, WSL/Linux, and GitHub.
+* text=auto
+
+# Research source, documentation, environment metadata and tabular results
+*.py        text eol=lf
+*.sh        text eol=lf
+*.md        text eol=lf
+*.rst       text eol=lf
+*.txt       text eol=lf
+*.json      text eol=lf
+*.ipynb     text eol=lf
+*.yaml      text eol=lf
+*.yml       text eol=lf
+*.toml      text eol=lf
+*.ini       text eol=lf
+*.cfg       text eol=lf
+*.csv       text eol=lf
+*.tsv       text eol=lf
+Dockerfile  text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
+
+# Windows-specific scripts
+*.bat       text eol=crlf
+*.cmd       text eol=crlf
+*.ps1       text eol=crlf
+
+# Binary artifacts: never reinterpret bytes or normalize line endings
+*.png       binary
+*.jpg       binary
+*.jpeg      binary
+*.webp      binary
+*.gif       binary
+*.pdf       binary
+*.docx      binary
+*.xlsx      binary
+*.pptx      binary
+*.zip       binary
+*.gz        binary
+*.npy       binary
+*.npz       binary
+*.parquet   binary
+*.feather   binary
+*.joblib    binary
+*.keras     binary
+*.h5        binary
+*.hdf5      binary
+*.pkl       binary
+*.pt        binary
+*.pth       binary
+
+# Preserve Matplotlib-generated SVG path formatting.
+phase7_figures/*.svg -whitespace

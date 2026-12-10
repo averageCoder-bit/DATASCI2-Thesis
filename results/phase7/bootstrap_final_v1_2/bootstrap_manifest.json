@@ -1,0 +1,282 @@
+{
+  "method": "paired_segment_aware_non_circular_moving_block_bootstrap",
+  "protocol": "last_causal3",
+  "test_thresholds": "frozen_validation_balanced_accuracy",
+  "primary_metrics": [
+    "roc_auc",
+    "balanced_accuracy"
+  ],
+  "model_scoring": [
+    "raw_mae",
+    "gmm_1d",
+    "gmm_7d"
+  ],
+  "comparisons": [
+    "gmm_1d_minus_raw_mae",
+    "gmm_7d_minus_gmm_1d",
+    "gmm_7d_minus_raw_mae"
+  ],
+  "aggregation": "mean_seed_within_fold_then_equal_mean_folds",
+  "uncertainty_scope": "conditional_on_frozen_trained_models_and_observed_historical_fold_periods",
+  "interval": "percentile_95_percent",
+  "replicates": 2000,
+  "block_lengths": [
+    30,
+    60,
+    120
+  ],
+  "random_seed": 20261209,
+  "folds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "seeds": [
+    42,
+    123,
+    456,
+    789,
+    2026
+  ],
+  "fold_metadata": [
+    {
+      "fold": "fold_01",
+      "positive_rate": 0.0672565148268473,
+      "n": 14467,
+      "n_segments": 74,
+      "max_segment": 205,
+      "singleton_count": 0,
+      "segment_length_median": 205.0,
+      "block_support": {
+        "30": {
+          "eligible_starts": 12339,
+          "fraction_observations_in_full_length_segments": 0.9992396488560171
+        },
+        "60": {
+          "eligible_starts": 10149,
+          "fraction_observations_in_full_length_segments": 0.9992396488560171
+        },
+        "120": {
+          "eligible_starts": 5769,
+          "fraction_observations_in_full_length_segments": 0.9992396488560171
+        }
+      }
+    },
+    {
+      "fold": "fold_02",
+      "positive_rate": 0.06501483884326041,
+      "n": 14489,
+      "n_segments": 73,
+      "max_segment": 205,
+      "singleton_count": 0,
+      "segment_length_median": 205.0,
+      "block_support": {
+        "30": {
+          "eligible_starts": 12372,
+          "fraction_observations_in_full_length_segments": 1.0
+        },
+        "60": {
+          "eligible_starts": 10182,
+          "fraction_observations_in_full_length_segments": 1.0
+        },
+        "120": {
+          "eligible_starts": 5802,
+          "fraction_observations_in_full_length_segments": 1.0
+        }
+      }
+    },
+    {
+      "fold": "fold_03",
+      "positive_rate": 0.14088416961621208,
+      "n": 14409,
+      "n_segments": 75,
+      "max_segment": 205,
+      "singleton_count": 0,
+      "segment_length_median": 205.0,
+      "block_support": {
+        "30": {
+          "eligible_starts": 12265,
+          "fraction_observations_in_full_length_segments": 0.9981261711430356
+        },
+        "60": {
+          "eligible_starts": 10094,
+          "fraction_observations_in_full_length_segments": 0.9953501283919772
+        },
+        "120": {
+          "eligible_starts": 5827,
+          "fraction_observations_in_full_length_segments": 0.990769657852731
+        }
+      }
+    },
+    {
+      "fold": "fold_04",
+      "positive_rate": 0.1492393474220417,
+      "n": 14527,
+      "n_segments": 73,
+      "max_segment": 205,
+      "singleton_count": 0,
+      "segment_length_median": 205.0,
+      "block_support": {
+        "30": {
+          "eligible_starts": 12410,
+          "fraction_observations_in_full_length_segments": 1.0
+        },
+        "60": {
+          "eligible_starts": 10220,
+          "fraction_observations_in_full_length_segments": 1.0
+        },
+        "120": {
+          "eligible_starts": 5840,
+          "fraction_observations_in_full_length_segments": 1.0
+        }
+      }
+    },
+    {
+      "fold": "fold_05",
+      "positive_rate": 0.039091097451481455,
+      "n": 14479,
+      "n_segments": 73,
+      "max_segment": 205,
+      "singleton_count": 0,
+      "segment_length_median": 205.0,
+      "block_support": {
+        "30": {
+          "eligible_starts": 12362,
+          "fraction_observations_in_full_length_segments": 1.0
+        },
+        "60": {
+          "eligible_starts": 10172,
+          "fraction_observations_in_full_length_segments": 1.0
+        },
+        "120": {
+          "eligible_starts": 5792,
+          "fraction_observations_in_full_length_segments": 1.0
+        }
+      }
+    }
+  ],
+  "source_sha256": {
+    "reproduction/phase6/walkforward_prepared_01/walkforward_design_manifest.json": "8782f5bbdb96b0ff356aa7198e715fe02ebb7570a11f0ed23e73f66af250fa7a",
+    "reproduction/phase6/walkforward_prepared_01/fold_01/labels/test_labels.csv": "4d20c9191f90fc24fb7beb2bce969a3b7ea58336fa54b60900649a95f428f619",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_01/seed_42.json": "ac1b63e95bed731a44de289af1f8b4a078800b6e2098eb13735c9df808a05d26",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_01/seed_42_scores.npz": "7733207cac93cc1149769d0094dc396d1acfd8d919a9d65ab78bd0183d0c52a4",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_01/seed_42.json": "4f692e371f3a647ec1d95b39b19f29926b6176d50e3bb75ba76e17f956b8868a",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_01/seed_42_7d_scores.npz": "2b713125bebbdcef5b93bf8959b545dab1175a8b06824cc242aa5ae2b14a8ffb",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_01/seed_123.json": "b9bbb0312e9cb29a9637c707a1467fed95ce0578b0fd9f0557e7fa904e3b8d73",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_01/seed_123_scores.npz": "723da6ffd8886be2cf456bd216638eb392f7500ca771331891608b62f6cf3b31",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_01/seed_123.json": "ecf6eb679c2eee944737086954189775183e4f833d6267af7dcb45e279f018e5",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_01/seed_123_7d_scores.npz": "df57021a6089e68dff29527987485eabe3d0175e66781f3830f50e2434945083",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_01/seed_456.json": "430df0e3b19e6aabc597accabd2d3761899e99e2846e5ba48357bca241f997b1",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_01/seed_456_scores.npz": "0d5d9f9f0971436da86fdf7f043718483e0018a803a9e10f7ece74293374721f",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_01/seed_456.json": "c599348f7f9fbf7179b22000cb41ee79be22146961f317b5c6bcaae3767b376c",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_01/seed_456_7d_scores.npz": "37c25fe799568e888729b1f207dc8f7b22d3f4761a2e7b57674ac3fb17c0f93f",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_01/seed_789.json": "5312c600836d12a378fd0971ab8fe804aaf06a4692099319333d941b3c903212",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_01/seed_789_scores.npz": "ba5f16a481d3fc0c93978a75ffdb3a711867c75e417711abe48aad55642c25ad",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_01/seed_789.json": "d4d29e3ef4bd8762797aec7c0da65efd1bc7560d3bfac42442246dac432029bd",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_01/seed_789_7d_scores.npz": "1d5a0471b7ab630f7f549f4204a7a0671fee5a3fe434c3af860dba1006633b3c",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_01/seed_2026.json": "543db93f9b69f8fce3f33ea3f4f46116501c4a150f970128d33331a0667bf403",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_01/seed_2026_scores.npz": "166ff9a182685216fb6ddabc30e226c8801cea6ea596cccb1ff1c36ffa111d3e",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_01/seed_2026.json": "ce56e121a56feded705eaa6313dfc2e9278681a2cb0f7d7f3506e279f3e0b0b1",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_01/seed_2026_7d_scores.npz": "0cc058bbb2cf12da1adfab437d698950be169b2e26b8fb91fc321ddf4ff9e1c8",
+    "reproduction/phase6/walkforward_prepared_01/fold_02/labels/test_labels.csv": "7e9700a1272239b38754a71635a21ce2a333d9e9be95f09f3750eac44c1ba5f4",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_02/seed_42.json": "3c0114bc27c31abfc1a97795898fd76f9a2735d872faa00693c7705997d442ab",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_02/seed_42_scores.npz": "b87009b60b2b449fd1ec3eea23234b8174b0f6378616f3a512e71b96d8eda8da",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_02/seed_42.json": "e2910f726c4aa395437e3cc7afd18b3950425d801bfd356e83f765ee9b220df5",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_02/seed_42_7d_scores.npz": "1d8ccc377c931a1012dd3047b9c6976a4f6470aea1e1b461835242399b8abc63",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_02/seed_123.json": "c19fe024683489fd54d33133a45b1ee352b1d1370bf6b2a8722ddcd85e420ad9",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_02/seed_123_scores.npz": "c67c8a1ecc7357a39ea2675ebf49dc448f0696c6f030c35dc740710071a3b31c",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_02/seed_123.json": "ec378473b948953e40bebaa70901c9392da869877d323f69c65f90ae08f65560",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_02/seed_123_7d_scores.npz": "afebc2eeab36d9c24fd9ea323b89be6fc72eee9f34076dce74fc62ac8c4b2238",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_02/seed_456.json": "f2254a8480b37708c0d288756e59b640786d70ff60ea3f0b2119311d2889ff73",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_02/seed_456_scores.npz": "09266dd7f343c29192088f49034686a7601cdbba4a31c8034d4b2f99427baca6",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_02/seed_456.json": "ead84cadf5bc044004b248f762622d579f12456ea6a80a0576f6d885ffd9d65d",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_02/seed_456_7d_scores.npz": "ae15e7af10d4de4bce5fff83c9203ec272cb088e9b8a6dcf87d930b3ec7bef26",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_02/seed_789.json": "a8ff219f3ffb1df0e5b7c0055240f601643385e78d5d45c8e06c3a5d232a9738",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_02/seed_789_scores.npz": "bb7f5acbe285c0504cac531267b1ff7c351babc42809b48ebe1669453503e655",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_02/seed_789.json": "1566d61dccd852e0a830073e871c461d97c689dec281d51bcd0c9adc8dafbc23",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_02/seed_789_7d_scores.npz": "1508911a971f453facdc65a029f311e9aafc6ff8f5aebf529d04917f82f7c44a",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_02/seed_2026.json": "6c8c334b683e1d905cf07cb6ca371cb6916a5cc56d2fa1c0ee7e67b42d4a92ab",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_02/seed_2026_scores.npz": "21d7e538b8abfd882e75546a49907909494b34f3ab88248716e2ecc4e2b191eb",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_02/seed_2026.json": "259dd6232f1f57d6e2c4cb274e85e2aaa5311910caec3f5d6e304f7fc9f06258",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_02/seed_2026_7d_scores.npz": "e383403e7b3363c2ce2665dda205d6dca52835b6c51fd58b0d42e918be562610",
+    "reproduction/phase6/walkforward_prepared_01/fold_03/labels/test_labels.csv": "e32c09b689314e70cc47839285172bd7e1aa4888edead8d47becdf2f32647540",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_03/seed_42.json": "3dde1a9cff4e9c53daca5dba83ef421441dd3e368b2d1ff864cb587df8d60e82",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_03/seed_42_scores.npz": "a2c96d4e3882a39747ef061f8757363231768ba1428bfcc9bb151492b779d368",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_03/seed_42.json": "1a90f1fc31618360f8fde6545eec7dfebf1f44e75c13faef2c9eebddd576d79c",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_03/seed_42_7d_scores.npz": "0ec8362b577ba53ef87c1ad06cf4d288be01fcffa64941d1408996069c416b80",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_03/seed_123.json": "b22ba384c6093775e98b0502a1e0451faf0d1562a11bd78caaa7f39d733dafd4",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_03/seed_123_scores.npz": "c904422f86a34718c63919cfdc5df5535308571a418692ca79d421f3ac3e9487",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_03/seed_123.json": "34f36286835a016ce58616737e39e3c1f7ebbd2efa22d3ce9d880b71c388faa7",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_03/seed_123_7d_scores.npz": "8448f405fbe3e449f5fbe6dda79413b3c4b3eb4f51be12b27d17631ae4dc6d1c",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_03/seed_456.json": "5072379cb6ea89916562c304885cbae03d0d74be2fed1b1654e3736f6bc4c52a",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_03/seed_456_scores.npz": "c01cf9a8c8130f7fa59624094cc261925ca688aa2392e37b6939124f4b34e1dc",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_03/seed_456.json": "28b77fb633300693d29166f747f0ea1d2fe8e2c7000860515789a8e516613be1",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_03/seed_456_7d_scores.npz": "df8688d4d811fc2afb4be7d4ab90d641b9f5e0b1f74ae1884336dfb46f4b2c7b",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_03/seed_789.json": "b1675022b8ae50aecfaac20b80a73d151eaa2b70ff852bb2ce550c309b7a3f01",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_03/seed_789_scores.npz": "f282fec439d1c95627178cf868cd155bf1a72f7212befa0979efeb36c48c9d92",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_03/seed_789.json": "3ec5dd7fc33503171b58a03cff643f15dfc5489228d386457fbb62803d7ee3c7",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_03/seed_789_7d_scores.npz": "78e5051160750fc0a1dfc0389156085a18b30562490aaf8c00b2b1879e8323cf",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_03/seed_2026.json": "6e34f52d8f950cd7b7365e96925ba8cf1cc579e6bda488d93f8a810943636ab8",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_03/seed_2026_scores.npz": "fc52e2d78e8dc79d4619a53d13a2d77d6016fc53fb9da610449922289da760f1",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_03/seed_2026.json": "5680630bd274fb5a60f7a0a247831563803d32955f531f2292a68f90108952d2",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_03/seed_2026_7d_scores.npz": "253b84a5741e6838e57ad7cd2711f637fb8836ce73ba717ef1eedae95f262a54",
+    "reproduction/phase6/walkforward_prepared_01/fold_04/labels/test_labels.csv": "2b3b571dfcd354db017a0a731e2627efda4b3dc39f02e3ac3fb36b2427fe3abb",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_04/seed_42.json": "cd309f4c843f0114ace7733f18688d500cfbe498421ee4fa0437033792e3c513",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_04/seed_42_scores.npz": "3a16b6bbf072fd8eadc918fcac9eed43fd03c8f423a7c9186445d3f5a8d94b19",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_04/seed_42.json": "0814b73159e4c056e75b4a43b5161fe5b979aa88ccefe36cf3c90dc787798e25",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_04/seed_42_7d_scores.npz": "46812e00f90bd4be744dd3045e18c2037120b61dea9492e3a160277620bee023",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_04/seed_123.json": "9ae6d3c48462ab946b7fe13d0967cf39a077e9f91aae145dc8acae15d4525158",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_04/seed_123_scores.npz": "2d57a0c4b8f58f9b3a508aafa0a645f6e9d4a73241050bd87089dd24719b6596",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_04/seed_123.json": "2c2445dd92c12df18ea38ed8a076c61239c794622354ccdacb22398d2ea1dd4c",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_04/seed_123_7d_scores.npz": "5dd594daaedbe337dcec7f0ddbd73d5c3df2c2318c69047d56275d1d0ff373a5",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_04/seed_456.json": "b260c2124e9d9c177ad6ca652899a87b5861102ca5d3a9a2465f92870facad0f",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_04/seed_456_scores.npz": "733d5a26b5c049626c235dbc309bf8969ba62f9d8881807db00bf1ae1e7c45b4",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_04/seed_456.json": "85074ec7374ad9b99cf6d126e33e75321c2a9431a9c10563515c632fe2218e0a",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_04/seed_456_7d_scores.npz": "e85728338e7a845b1117743495cf3c2f1584294ba6bcb857b722a3285c4c0458",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_04/seed_789.json": "fe51039baf4f9bad654462cf63d518b719db999e15d6a7804722ed61ef87c892",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_04/seed_789_scores.npz": "2375850407cda1cd4698cb0186474b66af18cd35d4540d97102e83c05c1dc6d4",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_04/seed_789.json": "cb8bd284f7e5e5c9a81f0f019cbea47c60f9f2dd6ecb0af7b965ae2d8f8f7b14",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_04/seed_789_7d_scores.npz": "e57a610740a5a673d64e5378ca11837166ea20660e4e4caef5baa608393b3573",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_04/seed_2026.json": "c2a5d089e405fbed6b8b639e241a7f8400ccc2c187fd82b5bec41eac5286c8b4",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_04/seed_2026_scores.npz": "455ea07b8796100bd6270aeac94374ffc321e212be588d69ef0a09b6ff6c7d00",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_04/seed_2026.json": "70026c25bfb0d2b1371edffab748e7bf797926708f19efdc440afa4bb52bda93",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_04/seed_2026_7d_scores.npz": "effc861b337b752c089c936befb909e86307dc9c2757006b68b76b07802b96e5",
+    "reproduction/phase6/walkforward_prepared_01/fold_05/labels/test_labels.csv": "ba2d02fba77e7ee2dd63ab72e444238d24f25c5d51b2a9ce69792bfa4df0aebe",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_05/seed_42.json": "abc5e46fee943ebcc4e4412714776231ad8b65caffeb508bed8339b546878c82",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_05/seed_42_scores.npz": "a6f1af5190c72ded1aa062143c7724034e7cc8fcbf3162427912176e7874e831",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_05/seed_42.json": "47c918f2e4d970f278b7890f6104f1aad36465dacfd6bc372c362b7694fd48e7",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_05/seed_42_7d_scores.npz": "07cbd2dc018026902bff55b1beb417c1d8dc9a1870b759b203ddb3403a33dd98",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_05/seed_123.json": "cc61408b7c0af26131ce8b793a534782c50c049c1756ab9736bac593c6106268",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_05/seed_123_scores.npz": "f78b6b4db47f17fbd4ef830d782c7a214bcb4c5aa01a25a9590abc58166974a8",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_05/seed_123.json": "e70f6e4f71a320a020a8710077a947ae90daf4fab317e6f2a1bffe035f5d0ae6",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_05/seed_123_7d_scores.npz": "d00397540b8e7eafd737be0dc0b93bfbb6a0273eecdfcb4dad78bf038046c1a0",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_05/seed_456.json": "cb578c9aadf4672bbdc34629cc2cbf3d4a081e5980a1d866d9640de81a3af0d8",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_05/seed_456_scores.npz": "8c191ade389cbae8171d5a930678b7249d4c462d449317707ced148e258994b2",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_05/seed_456.json": "88cfa3e37861d030634851e653b497c3190dd9524d0b8add05901bf096e67552",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_05/seed_456_7d_scores.npz": "41dd35241b8bb52ced866ec694ad21e7b465fd116a460893c4b15c32dc4aabc5",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_05/seed_789.json": "6d1e9972bbe4ed36e484162e6a808d0c04e9685dbf6c8ca886dc020271e33526",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_05/seed_789_scores.npz": "46981dc517389d0f0e8c48fde45ce7f2faf2665a8aeec695ad048a996616a930",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_05/seed_789.json": "4e4fdc0e0622ae6aa203443c355526896d59fcc3c02eee03301ca69b3694c925",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_05/seed_789_7d_scores.npz": "b220f2a2401cab804acccc5f5829b354fbd44bdbc021d08bebec5221628bdaeb",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_05/seed_2026.json": "bbf46f4d77f7a8759aa326e830165addd5a251903e4d0e85331f62eab026c79f",
+    "reproduction/phase6/phase6g_gmm_25runs_01/fold_05/seed_2026_scores.npz": "043b391b3ab9f992b6631d86ebe9a05bc2cb5d495428d943858d5f51dee6dc71",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_05/seed_2026.json": "eaaa06c244001b7671a10b2e91d92e30506f20dffa92508e8b58cccdbe70d821",
+    "reproduction/phase6/phase6j_7d_25runs_01/fold_05/seed_2026_7d_scores.npz": "4bc91d490e95eb618543e20ee976aa0901b1487893023f098f44f05f2ad9f7e4"
+  },
+  "interpretation": "Descriptive paired bootstrap uncertainty, not prospective causal or independent-market confidence. No p-value/rejection claims.",
+  "limitations": [
+    "All sequences overlap within contiguous segments; finite blocks approximate dependence.",
+    "Fold training periods overlap and folds come from one historical series.",
+    "Seeds condition on frozen models; new training uncertainty is not resampled.",
+    "No external event labels; proxy labels overlap model features.",
+    "The 7D ablation is exploratory and inspected after 1D results.",
+    "Block lengths are sensitivity analyses, not inferred optimal choices."
+  ],
+  "redraw_counts": {
+    "30": 0,
+    "60": 0,
+    "120": 0
+  }
+}

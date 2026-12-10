@@ -1,0 +1,19 @@
+block_length,n_bootstrap,comparison,metric,point_difference,ci_2_5,ci_97_5,interval_note
+30,2000,gmm_1d_minus_raw_mae,roc_auc,-0.0021812911045202554,-0.0026149535713646337,-0.0011711902022630452,Descriptive interval; no confirmatory rejection decision
+30,2000,gmm_1d_minus_raw_mae,balanced_accuracy,0.012393961127209696,0.009465264437249224,0.015437450044322938,Descriptive interval; no confirmatory rejection decision
+30,2000,gmm_7d_minus_gmm_1d,roc_auc,-0.008244830037790751,-0.011451032284992623,-0.0018088028009892192,Descriptive interval; no confirmatory rejection decision
+30,2000,gmm_7d_minus_gmm_1d,balanced_accuracy,-0.0001237791525938725,-0.005156708421666142,0.00707203103860763,Descriptive interval; no confirmatory rejection decision
+30,2000,gmm_7d_minus_raw_mae,roc_auc,-0.010426121142311007,-0.013370266258515135,-0.0038150699540635755,Descriptive interval; no confirmatory rejection decision
+30,2000,gmm_7d_minus_raw_mae,balanced_accuracy,0.012270181974615824,0.007133964077182567,0.01929159322247137,Descriptive interval; no confirmatory rejection decision
+60,2000,gmm_1d_minus_raw_mae,roc_auc,-0.0021812911045202554,-0.0028208790851385196,-0.001025952657884699,Descriptive interval; no confirmatory rejection decision
+60,2000,gmm_1d_minus_raw_mae,balanced_accuracy,0.012393961127209696,0.00905489530034793,0.015879461704285922,Descriptive interval; no confirmatory rejection decision
+60,2000,gmm_7d_minus_gmm_1d,roc_auc,-0.008244830037790751,-0.01085681160901433,-0.0007675182123714976,Descriptive interval; no confirmatory rejection decision
+60,2000,gmm_7d_minus_gmm_1d,balanced_accuracy,-0.0001237791525938725,-0.0047760360557038495,0.007553276798662488,Descriptive interval; no confirmatory rejection decision
+60,2000,gmm_7d_minus_raw_mae,roc_auc,-0.010426121142311007,-0.012828611290626128,-0.002560395633792885,Descriptive interval; no confirmatory rejection decision
+60,2000,gmm_7d_minus_raw_mae,balanced_accuracy,0.012270181974615824,0.0076486449217489485,0.019875730722817155,Descriptive interval; no confirmatory rejection decision
+120,2000,gmm_1d_minus_raw_mae,roc_auc,-0.0021812911045202554,-0.003154193906768432,-0.0009933674256904423,Descriptive interval; no confirmatory rejection decision
+120,2000,gmm_1d_minus_raw_mae,balanced_accuracy,0.012393961127209696,0.008913565938261949,0.015558786023915833,Descriptive interval; no confirmatory rejection decision
+120,2000,gmm_7d_minus_gmm_1d,roc_auc,-0.008244830037790751,-0.011146425492281287,-0.0015484243555071702,Descriptive interval; no confirmatory rejection decision
+120,2000,gmm_7d_minus_gmm_1d,balanced_accuracy,-0.0001237791525938725,-0.0053916530000114316,0.007640213361881042,Descriptive interval; no confirmatory rejection decision
+120,2000,gmm_7d_minus_raw_mae,roc_auc,-0.010426121142311007,-0.012941675808685316,-0.0034253177381112563,Descriptive interval; no confirmatory rejection decision
+120,2000,gmm_7d_minus_raw_mae,balanced_accuracy,0.012270181974615824,0.0069546147020551645,0.019094585973046887,Descriptive interval; no confirmatory rejection decision

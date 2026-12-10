@@ -1,5 +1,83 @@
 # Reproducibility and provenance
 
+> **Release status (2026-12-10):** The revised Phase 6/7 source, report tooling, bootstrap v1.2 source, and selected summary reports are available or being staged. An independently tested, complete public artifact bundle has **not** been established. A fresh source-only clone cannot reproduce all published numerical results. Distinguish executed local checks from independent reruns.
+
+## Reproduction levels and experimental tracks
+
+| Track | Source and purpose | Verified capability | What remains unverified |
+| --- | --- | --- | --- |
+| **Revised Phase 6/7 (primary)** | Five expanding chronological folds, 60 × 7 windows, final-candle `last_causal3` proxy, 25 LSTM-AE fits, seven configurations | Local frozen-report preflight and selected report checks; archived seven-configuration summary | Fresh-clone score replay or fresh training from authorized artifacts |
+| **Phase 7 bootstrap v1.2** | Paired, segment-aware moving-block bootstrap of raw MAE, 1D GMM and exploratory 7D GMM | 12 tests passed; all five folds passed score/threshold/metric and geometry preflight; archived final result manifest inspected | Independently regenerated final 2,000-replicate arrays have not been compared byte-for-byte |
+| **Phase 8 (supplementary)** | GMM K sensitivity, untrained-weight control, synthetic interventions, timestamp alignment, selected efficiency benchmarks | Full output directories preserved and copied without file differences | Original execution scripts not yet located or independently rerun; some checks are sampled |
+| **Exp04 (historical)** | Original single-split `original_any60` four-criterion retrospective protocol and Airflow Phase 5F.2 | Historical frozen checkpoint inference and source parity as described below | Original training provenance; not comparable with revised Phase 6/7 results |
+
+The seven-model Phase 6/7 comparison is **descriptive**; the bootstrap covers only three neural scoring variants, not the full seven-model leaderboard. Do not present archived Exp04's much higher proxy precision or F1 as a current result. Both label protocols use price-derived proxies, not independently adjudicated market events.
+
+## Source-only setup (does not reproduce the numeric experiment by itself)
+
+From the repository root, after installing an environment compatible with `requirements.txt` and the project-specific dependencies:
+
+```bash
+python -m pytest -q tests/test_phase6j_vector_gmm.py tests/test_final_baseline_report.py tests/test_phase7_collect_evidence.py
+python -m pytest -q scripts/phase7_bootstrap/test_phase7_moving_block_bootstrap.py
+```
+
+The bootstrap test suite reported **12 passed** on 2026-12-10 in the researcher's `lgmma-phase6-gpu` Python venv. This is an existing local result, **not a claimed fresh-clone verification**. Verify dependency versions on the target machine; the historical Airflow environment versions below do not necessarily describe the revised pipeline environment.
+
+## Revised Phase 6/7 frozen report and bootstrap reproduction
+
+To replay these analyses, restore the matching, authorized `reproduction/phase6/` artifact tree **at the exact repository-relative paths recorded by the frozen reports and SHA-256 manifest**. Required materials include walk-forward fold metadata and final-candle labels, 25 fold/seed training records and appropriate checkpoints/preprocessing objects as needed for the requested replay, Phase 6G scalar-GMM reports and score archives, Phase 6J 7D reports and score archives, and Phase 6I validation cutoffs and final seven-model summaries. Different reproduction levels need different input subsets; report replay from frozen scores is **not** retraining or independent re-inference.
+
+Read-only report checks (matching artifacts required):
+
+```bash
+python final_baseline_report.py --root . --preflight --out reproduction/phase7/final_baseline_metrics_01
+python phase7_collect_evidence.py --repo-root . --preflight
+```
+
+The stored bootstrap's validated preflight, **run without writing outputs**:
+
+```bash
+python scripts/phase7_bootstrap/phase7_moving_block_bootstrap.py \
+  --root . --blocks 30 60 120 --replicates 2000 \
+  --random-seed 20261209 --preflight
+```
+
+On 2026-12-10, the local preflight printed `ARCHIVED SCORE/THRESHOLD/METRIC PREFLIGHT PASS`, with all five folds verified. It reconciled these equal-fold values (ROC-AUC / BA): raw MAE **83.544817% / 71.676300%**; 1D GMM **83.326688% / 72.915696%**; exploratory 7D GMM **82.502205% / 72.903318%**.
+
+To independently generate bootstrap replicates **only when the frozen inputs are available**, use a *new*, nonexisting output directory:
+
+```bash
+python scripts/phase7_bootstrap/phase7_moving_block_bootstrap.py \
+  --root . --blocks 30 60 120 --replicates 2000 \
+  --random-seed 20261209 --run \
+  --out reproduction/phase7/bootstrap_independent_replay_01
+```
+
+The archived result is stored as `results/phase7/bootstrap_final_v1_2/` (summary CSVs and manifest) with the corresponding `bootstrap_replicates.npz` held separately if excluded by `.gitignore`. The manifest reports 2,000 replicates, blocks 30/60/120, seed 20261209, five folds, 95% percentile intervals, frozen validation-BA thresholds, and zero redraws. Hash-check the authorized raw-score and label sources before interpreting replay parity.
+
+For 1D GMM minus raw MAE, the archived point differences are **−0.2181 percentage points ROC-AUC** and **+1.2394 percentage points BA**. The three block-length intervals are descriptive, conditional on the fixed trained models and observed historical periods; overlapping windows, one historical series, reuse of training periods, and proxy/feature overlap constrain external interpretation. No confirmatory p-value or model-superiority declaration is supported.
+
+## Phase 8 archived supplementary evidence
+
+The copied evidence folder `LGMMA-X_Phase8_Handover_Evidence/` contains archived result directories: `phase8_bic_K1_to_15`, `phase8_untrained_full`, `phase8_injection_full`, `phase8_timezone_check_v3`, and `phase8_efficiency_three_folds`. The local copy was checked with `diff -qr` and measured approximately 7.9 MB. The execution sources have **not** been recovered, so these reports are archived evidence, **not a promised runnable Phase 8 reproduction**.
+
+- The expanded training-only GMM BIC comparison examined **K=1..15**, adding K=11..15 to a prior K=1..10 exploration, without refitting the primary held-out classifier using newly selected counts.
+- The untrained-weight control examined five folds and five seeds, with trained-model MAE as reference.
+- Controlled OHLC endpoint interventions used four specified jump/wick scenarios, 64 locations per fold, and a fixed random seed; these are synthetic interventions, not verified market anomalies.
+- The timing experiment covered folds 1, 3 and 5, seed 42, and selected batch sizes, not all seven model configurations.
+- Timestamp checks sampled another data source and are not full history validation.
+
+**Do not conflate GMM recipes:** the Phase 8 efficiency context specifies K=2..5 for its benchmark, whereas a separate BIC sensitivity context explores K=1..15. The primary Phase 6/7 mixture search must be verified directly against frozen run configurations before assigning a single definitive K range to the published model evaluation. Some older notebook descriptions refer to K=2..5.
+
+## Airflow and release hygiene
+
+Airflow DAGs and Compose configuration are retained under `src/airflow/` for the original historical pipelines and Phase 5F.2 frozen inference. **Airflow is not a documented requirement for revised Phase 6/7 execution**; do not claim that the revised workflow is fully Airflow-orchestrated unless a tested DAG exists.
+
+Exclude `src/airflow/.env`, generated `src/airflow/config/airflow.cfg`, `src/airflow/phase5f2/state/`, runtime logs, keys, local machine paths and protected datasets from public release. Review Compose environment variables and mounted paths before distribution. The 2026-12-09 local artifact inventory includes private filesystem paths and is not publication-ready without sanitization. Confirm third-party dataset license before distributing raw or processed market data.
+
+## Historical Exp04 provenance (preserved verbatim from prior guide)
+
 ## What has been verified
 
 - **2026-11-23 Airflow Phase 5F.2:** `PASS_INFERENCE_ONLY` using preserved Exp04 weights, a hash-verified scaler and input arrays, independently computed reconstruction errors, GMM selection, validation calibration, and held-out testing.
