@@ -1,0 +1,86 @@
+{
+  "GMM_configuration": "7D full covariance, training BIC, validation BA threshold",
+  "config_sha256": "c0669dc8f0bf1599fd48488f9f40dab89857937c11528c8f8b52995a6f0b2859",
+  "limitations": [
+    "Proxy labels are derived from price features and are not external market-event ground truth.",
+    "The 7D follow-up is exploratory after inspection of original 1D test performance; do not claim a pristine independent test-selection result.",
+    "Overlapping windows, historical folds, and training seeds are dependent; no IID standard errors or tests on 25 runs.",
+    "Higher GMM NLL can arise from unusually low reconstruction error as well as high error.",
+    "Per-fold mean over seeds, followed by equal-weight mean over folds; no pooled F1 or test-label-based calibration."
+  ],
+  "n_folds": 5,
+  "n_seed_fold_pairs": 25,
+  "n_seeds_per_fold": 5,
+  "overall_fold_macro": {
+    "average_precision": {
+      "delta_7d_minus_1d_mean": -0.017210778023296725,
+      "delta_7d_minus_raw_mean": -0.017271510982354413,
+      "folds_7d_beats_1d": 0,
+      "folds_7d_beats_raw": 0,
+      "raw_mean": 0.4324987592689647,
+      "scalar_1d_mean": 0.432438026309907,
+      "vector_7d_mean": 0.4152272482866103
+    },
+    "balanced_accuracy": {
+      "delta_7d_minus_1d_mean": -0.0001237791525938642,
+      "delta_7d_minus_raw_mean": 0.012270181974615981,
+      "folds_7d_beats_1d": 3,
+      "folds_7d_beats_raw": 4,
+      "raw_mean": 0.716762995973973,
+      "scalar_1d_mean": 0.7291569571011827,
+      "vector_7d_mean": 0.7290331779485888
+    },
+    "f1": {
+      "delta_7d_minus_1d_mean": 0.0009498453251640511,
+      "delta_7d_minus_raw_mean": 0.008361725939817478,
+      "folds_7d_beats_1d": 2,
+      "folds_7d_beats_raw": 3,
+      "raw_mean": 0.31634545800986025,
+      "scalar_1d_mean": 0.3237573386245137,
+      "vector_7d_mean": 0.3247071839496778
+    },
+    "precision": {
+      "delta_7d_minus_1d_mean": 0.0006850940940546953,
+      "delta_7d_minus_raw_mean": 0.005514857530359741,
+      "folds_7d_beats_1d": 2,
+      "folds_7d_beats_raw": 3,
+      "raw_mean": 0.20779829533030525,
+      "scalar_1d_mean": 0.21262805876661028,
+      "vector_7d_mean": 0.21331315286066502
+    },
+    "recall": {
+      "delta_7d_minus_1d_mean": 0.004349286177552103,
+      "delta_7d_minus_raw_mean": -0.013628670373463237,
+      "folds_7d_beats_1d": 3,
+      "folds_7d_beats_raw": 2,
+      "raw_mean": 0.7798477787598256,
+      "scalar_1d_mean": 0.7618698222088103,
+      "vector_7d_mean": 0.7662191083863623
+    },
+    "roc_auc": {
+      "delta_7d_minus_1d_mean": -0.008244830037790623,
+      "delta_7d_minus_raw_mean": -0.010426121142311043,
+      "folds_7d_beats_1d": 0,
+      "folds_7d_beats_raw": 0,
+      "raw_mean": 0.8354481725150796,
+      "scalar_1d_mean": 0.8332668814105594,
+      "vector_7d_mean": 0.8250220513727686
+    }
+  },
+  "phase": "6J",
+  "primary_test_metrics": [
+    "roc_auc",
+    "balanced_accuracy"
+  ],
+  "protocol": "last_causal3",
+  "selected_7d_K_counts": {
+    "10": 23,
+    "9": 2
+  },
+  "source_fingerprints": {
+    "phase6j_reference_6g_sha256": "e00cc323fad393536b648218a11a68aa2ad3d2a6eee8f3c1f994d5532d80d8f7",
+    "prepared_design_sha256": "8782f5bbdb96b0ff356aa7198e715fe02ebb7570a11f0ed23e73f66af250fa7a"
+  },
+  "status": "COMPLETE_25_RUN",
+  "threshold_selection": "validation_balanced_accuracy_only"
+}

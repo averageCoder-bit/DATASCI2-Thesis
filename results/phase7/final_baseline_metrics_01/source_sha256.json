@@ -1,0 +1,8 @@
+{
+  "reproduction/phase6/phase6i_ba_threshold_f1_validation_01/per_run_validation_and_test_metrics.csv": "091527c6c4ccbfad6500e20c2969f971232f232d2f5cc0e31b49bd64aa5c367e",
+  "reproduction/phase6/phase6i_ba_threshold_f1_validation_01/fold_mean_validation_and_test_metrics.csv": "b31c724e1d639a7018b20c2256e9dddb563e8982ed6a393712a1b661120bbd2d",
+  "reproduction/phase6/phase6i_ba_threshold_f1_validation_01/phase6i_summary.json": "ca6fd2d38fceba6393a9a95cfa67704721cbb545e0bba5838eefa33fffa16f1f",
+  "reproduction/phase6/phase6i_ba_threshold_f1_validation_01/seven_model_validation_F1_comparison.csv": "270f1741d3f7db9e09fa68d16d8ac8448c376756258f6c6516e26127f39432f8",
+  "reproduction/phase6/phase6j_7d_25runs_01/fold_mean_metrics.csv": "95edbbd4a86f3736790f5e55b0bca18cd109b524c80a54f177922de8c55b11a1",
+  "reproduction/phase6/phase6j_7d_25runs_01/phase6j_summary.json": "3120a5650e279003254a2140cfc267f859f961c9fc5decfe550ed4635d1807c6"
+}

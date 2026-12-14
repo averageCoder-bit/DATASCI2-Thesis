@@ -1,6 +1,10 @@
 # Reproducibility and provenance
 
-> **Release status (2026-12-10):** The revised Phase 6/7 source, report tooling, bootstrap v1.2 source, and selected summary reports are available or being staged. An independently tested, complete public artifact bundle has **not** been established. A fresh source-only clone cannot reproduce all published numerical results. Distinguish executed local checks from independent reruns.
+> **Historical release status (2026-12-10):** The revised Phase 6/7 source, report tooling, bootstrap v1.2 source, and selected summary reports are available or being staged. An independently tested, complete public artifact bundle has **not** been established. A fresh source-only clone cannot reproduce all published numerical results. Distinguish executed local checks from independent reruns.
+
+## Published five-fold summary evidence
+
+The [README report-level reproduction workflow](../README.md#regenerate-the-final-report-from-a-source-checkout) uses the six original Phase 6I/6J report inputs now provided under `results/phase6/phase6i/` and `results/phase6/phase6j/`. The [final report](../results/phase7/final_baseline_metrics_01/FINAL_BASELINE_EVALUATION.md) and its CSV outputs are available under `results/phase7/final_baseline_metrics_01/`. The original source hashes refer to the prior local `reproduction/phase6/` paths; the published inputs preserve the original bytes. This is report regeneration, not independent re-inference, bootstrap regeneration, or retraining. The broader local workflows below still require the matching authorized artifacts.
 
 ## Reproduction levels and experimental tracks
 

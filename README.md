@@ -81,53 +81,44 @@ figures/                    figures where tracked locally
 reproduction/               frozen run artifacts in the local workspace
 ```
 
-Legacy scripts at the repository root may be retained intentionally for compatibility and artifact hashes. **A local folder's existence does not mean the corresponding files have been published to GitHub `main`.** The revision and artifacts must be checked against a matching commit before a release is announced.
+Legacy scripts at the repository root may be retained intentionally for compatibility and artifact hashes. The published five-fold report files are linked below; other local folders may not be available in GitHub `main`.
 
-## Run and verify locally
+## Reviewer results and report reproduction
 
-Clone and prepare a source-only environment (Windows PowerShell):
+The revised five-fold summary evidence is provided directly in this repository:
+
+- [Final seven-model evaluation report](results/phase7/final_baseline_metrics_01/FINAL_BASELINE_EVALUATION.md)
+- [Seven-model aggregate metrics](results/phase7/final_baseline_metrics_01/seven_model_primary_and_secondary_metrics.csv)
+- [35 fold/model metric records](results/phase7/final_baseline_metrics_01/seven_model_fold_level_metrics.csv)
+- [75 validation/test evaluation records](results/phase6/phase6i/per_run_validation_and_test_metrics.csv) (25 classical baseline evaluations and 50 neural scoring evaluations from 25 trained networks)
+- [Fold-level proxy prevalence](results/phase7/final_baseline_metrics_01/fold_proxy_positive_rates.csv)
+- [Phase 6I frozen threshold-selection summary](results/phase6/phase6i/phase6i_summary.json)
+- [Exploratory raw/1D/7D GMM fold results](results/phase6/phase6j/fold_mean_metrics.csv) and [summary](results/phase6/phase6j/phase6j_summary.json)
+- [Phase 7 bootstrap confidence intervals and fold points](results/phase7/bootstrap_final_v1_2/)
+- [Original six source-file SHA-256 hashes](results/phase7/final_baseline_metrics_01/source_sha256.json)
+
+### Regenerate the final report from a source checkout
+
+The following report-level workflow requires Python 3.12 or 3.13, NumPy, pandas and Matplotlib. It does not require a GPU, TensorFlow, PyTorch, raw market data or trained weights. From a fresh clone (Windows PowerShell):
 
 ```powershell
 git clone https://github.com/averageCoder-bit/DATASCI2-Thesis.git
 cd DATASCI2-Thesis
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install numpy==2.3.5 pandas==2.2.3 matplotlib==3.10.8
+.\.venv\Scripts\python.exe final_baseline_report.py --root . --phase6i results/phase6/phase6i --phase6j results/phase6/phase6j --preflight --out reproduction/reviewer_report_check
+.\.venv\Scripts\python.exe final_baseline_report.py --root . --phase6i results/phase6/phase6i --phase6j results/phase6/phase6j --out reproduction/reviewer_report_check
 ```
 
-For a **local checkout that also contains the matching frozen Phase 6I/6J artifacts**, from the project root in an already configured environment:
+On Linux/WSL, replace the virtual environment Python executable with `.venv/bin/python`. Choose a new output directory for each run. The report script recomputes confusion-derived metrics, fold means, aggregate metrics, and checks the 7D ablation against frozen summaries. ROC-AUC and AP are stored source values, not independently recalculated from raw scores. The archived source hash manifest uses the original `reproduction/phase6/` paths; the corresponding published inputs are the same bytes under `results/phase6/phase6i/` and `results/phase6/phase6j/`.
 
-```bash
-python -m pytest -q \
-  tests/test_phase6j_vector_gmm.py \
-  tests/test_final_baseline_report.py \
-  tests/test_phase7_collect_evidence.py
+### Full experimental reproduction
 
-python final_baseline_report.py --root . --preflight \
-  --out reproduction/phase7/final_baseline_metrics_01
-
-python phase7_collect_evidence.py --repo-root . --preflight
-```
-
-To write a **new** report folder without overwriting the canonical output, choose a fresh destination:
-
-```bash
-python final_baseline_report.py --root . \
-  --out reproduction/phase7/final_baseline_metrics_new_01
-```
-
-The report-level inputs used by the documented local workflow are:
-
-- `reproduction/phase6/phase6i_ba_threshold_f1_validation_01/`
-- `reproduction/phase6/phase6j_7d_25runs_01/`
-
-The corresponding report path is `reproduction/phase7/final_baseline_metrics_01/`. Consult [`docs/experiments/phase7/README_FINAL_BASELINE_REPORT.md`](docs/experiments/phase7/README_FINAL_BASELINE_REPORT.md) and [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) for artifact requirements and execution details. These commands **are not guaranteed to work from a source-only public clone**.
-
-**Verification scope (local, December 9, 2026).** The documented release gate regenerated reports from frozen experimental records, matched six published outputs and their source hashes, confirmed 25 checkpoint files, passed 28 focused tests, and passed 211 evidence-collector preflight checks. That verification **did not** retrain the 25 networks or recompute every raw-sequence prediction. The collector checks apply to the evidence set configured at the time; completeness of a future external release must be assessed separately.
+The public summary files support report-level verification only. Independent prediction replay, bootstrap resampling and retraining require additional matching, authorized inputs (source data, score/label arrays, checkpoints, preprocessing objects and configuration). See [the reproducibility guide](docs/REPRODUCIBILITY.md). The historical and supplemental notebook cells may require separate local evidence archives; stored outputs can be viewed without rerunning them. A full fresh-training or inference reproduction is not claimed.
 
 ## Reproducibility and sharing limits
 
-A source checkout alone is **not a full numerical reproduction bundle**. Dataset-derived arrays, checkpoints, scalers, selected GMMs, per-sequence score/label/timestamp records and manifests may be excluded from Git because of size, licensing or sharing restrictions. **Public availability of a complete artifact package has not been established.** A separately authorized release should include file hashes, a clear version identifier, data access terms and exact replay instructions, without mixing Exp04 and Phase 6/7 artifacts.
+A source checkout alone is **not a full numerical reproduction bundle**. Dataset-derived arrays, checkpoints, scalers, selected GMMs, per-sequence score/label/timestamp records and manifests may be excluded from Git because of size, licensing or sharing restrictions. **A complete public training/inference artifact package has not been established.** A separately authorized release should include file hashes, a clear version identifier, data access terms and exact replay instructions, without mixing Exp04 and Phase 6/7 artifacts.
 
 Important open limitations include overlapping price-derived input/proxy features; incomplete event-level and externally adjudicated anomaly evaluation; an unexecuted systematic LSTM architecture-sensitivity grid; incomplete historical Exp04 training and cutoff-selection provenance; limited cross-provider data validation; and the absence of an all-seven-model, common-workload efficiency benchmark. Conditional bootstrap intervals do not establish generalization to unseen markets or independent periods.
 

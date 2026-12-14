@@ -1,0 +1,42 @@
+{
+  "phase": "6I",
+  "status": "completed_full",
+  "protocol": "last_causal3",
+  "threshold_selection": "maximize_validation_balanced_accuracy",
+  "tie_policy": "smallest_exact_score_attaining_max_BA",
+  "validation_F1": "assessed_only_at_BA_threshold; optional exploratory model-family ranking",
+  "frozen_model_recipes": true,
+  "retraining_LSTM": false,
+  "refitting_GMM": false,
+  "refitting_baselines_for_validation_score_recovery": true,
+  "folds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "seeds": [
+    42,
+    123,
+    456,
+    789,
+    2026
+  ],
+  "models": [
+    "zscore",
+    "training_median",
+    "isolation_forest",
+    "one_class_svm",
+    "arima_garch",
+    "lstm_mae",
+    "lstm_gmm"
+  ],
+  "rows": 75,
+  "source_sha256": "92ca87a428d7f24542756c987a42a876fa9c26e45c5ca8475db5a726e0744ddb",
+  "manifest_sha256": "8782f5bbdb96b0ff356aa7198e715fe02ebb7570a11f0ed23e73f66af250fa7a",
+  "original_experiments_unchanged": true,
+  "training_median_validation_F1_from_canonical_confusion_only": true,
+  "classical_baselines_reconstructed_with_exact_original_test_parity": true,
+  "disclaimer": "These are proxy-label comparisons with dependence among overlapping sequences/folds; no significance claims."
+}
